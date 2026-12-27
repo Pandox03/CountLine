@@ -60,9 +60,3 @@ Deux cas sont gardes expres comme limites :
 - `formes.png` du TP : en luminance le carre bleu passe sous le seuil d'Otsu, et la barre blanche colle le cercle au triangle. Le compte tombe a 1.
 
 Les panneaux sont dans `data/resultats/`. Le detail chiffre est dans `data/resultats/scores.json`.
-
-## Documents
-
-- `docs/Rapport_Detection_Comptage.pdf` — rapport
-- `docs/Soutenance_Detection_Comptage.pptx` — slides (`python docs/presentation/build_slides.py`)
-- `GUIDE_EQUIPE.md` — repartition et déroulé oral
