@@ -1,0 +1,72 @@
+[
+  {
+    "scene": "01_formes_separees",
+    "attendu": 9,
+    "trouve": 9,
+    "ok": true,
+    "seuil": 163.0,
+    "polarite": "objets_sombres",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "02_pieces",
+    "attendu": 14,
+    "trouve": 14,
+    "ok": true,
+    "seuil": 147.0,
+    "polarite": "objets_sombres",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "03_bruit_et_trous",
+    "attendu": 6,
+    "trouve": 6,
+    "ok": true,
+    "seuil": 139.0,
+    "polarite": "objets_sombres",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "04_objets_sombres",
+    "attendu": 10,
+    "trouve": 10,
+    "ok": true,
+    "seuil": 100.0,
+    "polarite": "objets_sombres",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "05_objets_clairs",
+    "attendu": 8,
+    "trouve": 8,
+    "ok": true,
+    "seuil": 125.0,
+    "polarite": "objets_clairs",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "06_objets_touches",
+    "attendu": 10,
+    "trouve": 7,
+    "ok": false,
+    "seuil": 148.0,
+    "polarite": "objets_sombres",
+    "methode": "otsu",
+    "watershed": false
+  },
+  {
+    "scene": "07_eclairage_inegal",
+    "attendu": 13,
+    "trouve": 13,
+    "ok": true,
+    "seuil": null,
+    "polarite": "objets_sombres",
+    "methode": "adaptatif",
+    "watershed": false
+  }
+]

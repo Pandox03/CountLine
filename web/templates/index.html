@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countline — Comptage d'objets</title>
+  <meta name="description" content="Console de comptage d'objets par seuillage, morphologie et contours.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23f97316'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0f172a"></rect>
+        <circle cx="11" cy="16" r="4" fill="#f97316"></circle>
+        <circle cx="21" cy="16" r="4" fill="#f8fafc"></circle>
+      </svg>
+      <span>
+        <strong>Countline</strong>
+        <small>Inspection visuelle</small>
+      </span>
+    </a>
+    <p class="status"><span></span> Traitement local</p>
+  </header>
+
+  <section class="intro">
+    <div>
+      <p class="kicker">Console d'analyse</p>
+      <h1>Comptage d'objets</h1>
+      <p class="lead">Détection et dénombrement à partir d'une image. Seuillage, morphologie, puis extraction des contours.</p>
+    </div>
+    <ol class="pipeline">
+      <li>Gris</li>
+      <li>Seuillage</li>
+      <li>Morphologie</li>
+      <li>Contours</li>
+    </ol>
+  </section>
+
+  <main class="layout" id="analyse">
+    <aside class="rail" id="depot">
+      <div class="rail-head">
+        <h2>Bibliothèque</h2>
+        <label class="upload">
+          Importer
+          <input id="fichier" type="file" accept="image/*">
+        </label>
+      </div>
+      <p class="hint">Lot d'exemple, ou image déposée.</p>
+      <div id="scenes" class="scenes"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="result-bar">
+        <div>
+          <p class="label">Objets détectés</p>
+          <p id="compte" class="compte">—</p>
+        </div>
+        <div class="meta">
+          <div><span>Référence</span><strong id="attendu">—</strong></div>
+          <div><span>Seuil</span><strong id="seuil-utilise">—</strong></div>
+          <div><span>Polarité</span><strong id="polarite-utilisee">—</strong></div>
+        </div>
+        <p id="verdict" class="verdict"></p>
+      </div>
+
+      <div class="compare">
+        <figure>
+          <img id="img-originale" alt="Image source">
+          <figcaption>Image source</figcaption>
+        </figure>
+        <figure>
+          <img id="img-resultat" alt="Résultat du comptage">
+          <figcaption>Contours et numéros</figcaption>
+        </figure>
+      </div>
+
+      <div class="steps" id="steps">
+        <button class="step active" data-step="gris" type="button">
+          <img id="img-gris" alt="Niveaux de gris">
+          <span>1. Gris</span>
+        </button>
+        <button class="step" data-step="seuil" type="button">
+          <img id="img-seuil" alt="Masque après seuillage">
+          <span>2. Seuillage</span>
+        </button>
+        <button class="step" data-step="morphologie" type="button">
+          <img id="img-morpho" alt="Masque après morphologie">
+          <span>3. Morphologie</span>
+        </button>
+        <button class="step" data-step="resultat" type="button">
+          <img id="img-step-resultat" alt="Contours">
+          <span>4. Contours</span>
+        </button>
+      </div>
+      <p id="explication" class="explication">Le passage en gris prépare le seuillage : un seuil travaille sur une seule intensité.</p>
+    </section>
+
+    <aside class="controls">
+      <h2>Paramètres</h2>
+
+      <fieldset>
+        <legend>Seuillage</legend>
+        <div class="seg" id="methode">
+          <button type="button" data-value="otsu" class="on">Otsu</button>
+          <button type="button" data-value="manuel">Manuel</button>
+          <button type="button" data-value="adaptatif">Adaptatif</button>
+        </div>
+        <label class="range" id="bloc-seuil">
+          Seuil manuel <strong id="seuil-val">127</strong>
+          <input id="seuil" type="range" min="0" max="255" value="127">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Morphologie</legend>
+        <label class="switch">
+          <input id="morphologie" type="checkbox" checked>
+          <span>Nettoyer le masque</span>
+        </label>
+        <label class="range">
+          Noyau <strong id="noyau-val">5</strong>
+          <input id="noyau" type="range" min="1" max="15" step="2" value="5">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Comptage</legend>
+        <label class="range">
+          Aire minimale <strong id="aire-val">250</strong>
+          <input id="aire" type="range" min="20" max="1200" step="10" value="250">
+        </label>
+        <label class="switch">
+          <input id="watershed" type="checkbox">
+          <span>Séparer les objets collés</span>
+        </label>
+      </fieldset>
+
+      <details>
+        <summary>Options avancées</summary>
+        <label class="field">Polarité
+          <select id="polarite">
+            <option value="auto">Auto</option>
+            <option value="objets_sombres">Objets sombres</option>
+            <option value="objets_clairs">Objets clairs</option>
+          </select>
+        </label>
+        <label class="field">Passage en gris
+          <select id="canal">
+            <option value="luminance">Luminance</option>
+            <option value="max_canaux">Max des canaux</option>
+          </select>
+        </label>
+      </details>
+
+      <div class="objets">
+        <h3>Objets retenus</h3>
+        <ul id="liste-objets"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>Countline</span>
+    <span>Les images restent sur cette machine.</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "01_formes_separees": {
+    "fichier": "01_formes_separees.png",
+    "compte": 9
+  },
+  "02_pieces": {
+    "fichier": "02_pieces.png",
+    "compte": 14
+  },
+  "03_bruit_et_trous": {
+    "fichier": "03_bruit_et_trous.png",
+    "compte": 6
+  },
+  "04_objets_sombres": {
+    "fichier": "04_objets_sombres.png",
+    "compte": 10
+  },
+  "05_objets_clairs": {
+    "fichier": "05_objets_clairs.png",
+    "compte": 8
+  },
+  "06_objets_touches": {
+    "fichier": "06_objets_touches.png",
+    "compte": 10
+  },
+  "07_eclairage_inegal": {
+    "fichier": "07_eclairage_inegal.png",
+    "compte": 13
+  }
+}
