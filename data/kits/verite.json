@@ -1,0 +1,19 @@
+{
+  "source": {
+    "nom": "Photos et masques du sujet CMP3108M, publies dans le depot GitHub astellj/industrial-object-detection",
+    "url": "https://github.com/astellj/industrial-object-detection"
+  },
+  "classes_masque": {"1": "rondelle", "2": "vis_courte", "3": "vis_longue"},
+  "photos": {
+    "kit_01": {"titre": "Lot 01", "kit": "montage", "contenu": {"vis_courte": 5, "vis_longue": 0, "rondelle": 6}},
+    "kit_02": {"titre": "Lot 02", "kit": "montage", "contenu": {"vis_courte": 6, "vis_longue": 0, "rondelle": 6}},
+    "kit_03": {"titre": "Lot 03", "kit": "montage", "contenu": {"vis_courte": 6, "vis_longue": 0, "rondelle": 6}},
+    "kit_04": {"titre": "Lot 04", "kit": "fixation", "contenu": {"vis_courte": 6, "vis_longue": 5, "rondelle": 6}},
+    "kit_05": {"titre": "Lot 05", "kit": "fixation", "contenu": {"vis_courte": 6, "vis_longue": 5, "rondelle": 6}},
+    "kit_06": {"titre": "Lot 06", "kit": "fixation", "contenu": {"vis_courte": 6, "vis_longue": 4, "rondelle": 5}},
+    "kit_07": {"titre": "Lot 07", "kit": "structure", "contenu": {"vis_courte": 5, "vis_longue": 3, "rondelle": 6}},
+    "kit_08": {"titre": "Lot 08", "kit": "montage", "contenu": {"vis_courte": 6, "vis_longue": 0, "rondelle": 6}},
+    "kit_09": {"titre": "Lot 09", "kit": "montage", "contenu": {"vis_courte": 6, "vis_longue": 0, "rondelle": 4}},
+    "kit_10": {"titre": "Lot 10", "kit": "montage", "contenu": {"vis_courte": 9, "vis_longue": 0, "rondelle": 6}}
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "photos": 10,
+  "pieces": 135,
+  "justes": 128,
+  "taux": 0.948,
+  "erreur_moyenne": 0.4,
+  "lots_exacts": 7,
+  "verdicts_justes": 8,
+  "a_refaire": 2,
+  "faux_conformes": 0,
+  "temps_ms": 36,
+  "par_type": {
+    "vis_courte": {
+      "reel": 61,
+      "justes": 58,
+      "predits": 59,
+      "rappel": 0.951,
+      "precision": 0.983
+    },
+    "vis_longue": {
+      "reel": 17,
+      "justes": 14,
+      "predits": 14,
+      "rappel": 0.824,
+      "precision": 1.0
+    },
+    "rondelle": {
+      "reel": 57,
+      "justes": 56,
+      "predits": 56,
+      "rappel": 0.982,
+      "precision": 1.0
+    }
+  },
+  "confusion": {
+    "vis_courte": {
+      "vis_courte": 58,
+      "vis_longue": 0,
+      "rondelle": 0,
+      "a_verifier": 0,
+      "manquee": 3
+    },
+    "vis_longue": {
+      "vis_courte": 0,
+      "vis_longue": 14,
+      "rondelle": 0,
+      "a_verifier": 2,
+      "manquee": 1
+    },
+    "rondelle": {
+      "vis_courte": 1,
+      "vis_longue": 0,
+      "rondelle": 56,
+      "a_verifier": 0,
+      "manquee": 0
+    }
+  },
+  "lignes": [
+    {
+      "photo": "kit_01",
+      "kit": "montage",
+      "reel": 11,
+      "trouve": 10,
+      "contenu_reel": {
+        "vis_courte": 5,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 5,
+        "vis_longue": 0,
+        "rondelle": 5
+      },
+      "inconnus": 0,
+      "exact": false,
+      "verdict_attendu": "ko",
+      "verdict": "ko",
+      "detail": "1 vis courte manquante, 1 rondelle manquante.",
+      "seuil": 15.0
+    },
+    {
+      "photo": "kit_02",
+      "kit": "montage",
+      "reel": 12,
+      "trouve": 12,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ok",
+      "verdict": "ok",
+      "detail": "Toutes les pièces sont présentes.",
+      "seuil": 13.5
+    },
+    {
+      "photo": "kit_03",
+      "kit": "montage",
+      "reel": 12,
+      "trouve": 12,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ok",
+      "verdict": "ok",
+      "detail": "Toutes les pièces sont présentes.",
+      "seuil": 13.5
+    },
+    {
+      "photo": "kit_04",
+      "kit": "fixation",
+      "reel": 17,
+      "trouve": 15,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 5,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 4,
+        "vis_longue": 4,
+        "rondelle": 6
+      },
+      "inconnus": 1,
+      "exact": false,
+      "verdict_attendu": "ok",
+      "verdict": "verifier",
+      "detail": "1 forme non reconnue. Séparez les pièces qui se touchent et reprenez la photo.",
+      "seuil": 18.5
+    },
+    {
+      "photo": "kit_05",
+      "kit": "fixation",
+      "reel": 17,
+      "trouve": 16,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 5,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 3,
+        "rondelle": 6
+      },
+      "inconnus": 1,
+      "exact": false,
+      "verdict_attendu": "ok",
+      "verdict": "verifier",
+      "detail": "1 forme non reconnue. Séparez les pièces qui se touchent et reprenez la photo.",
+      "seuil": 17.0
+    },
+    {
+      "photo": "kit_06",
+      "kit": "fixation",
+      "reel": 15,
+      "trouve": 15,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 4,
+        "rondelle": 5
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 4,
+        "rondelle": 5
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ko",
+      "verdict": "ko",
+      "detail": "1 vis longue manquante, 1 rondelle manquante.",
+      "seuil": 18.0
+    },
+    {
+      "photo": "kit_07",
+      "kit": "structure",
+      "reel": 14,
+      "trouve": 14,
+      "contenu_reel": {
+        "vis_courte": 5,
+        "vis_longue": 3,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 5,
+        "vis_longue": 3,
+        "rondelle": 6
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ok",
+      "verdict": "ok",
+      "detail": "Toutes les pièces sont présentes.",
+      "seuil": 16.5
+    },
+    {
+      "photo": "kit_08",
+      "kit": "montage",
+      "reel": 12,
+      "trouve": 12,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ok",
+      "verdict": "ok",
+      "detail": "Toutes les pièces sont présentes.",
+      "seuil": 14.5
+    },
+    {
+      "photo": "kit_09",
+      "kit": "montage",
+      "reel": 10,
+      "trouve": 10,
+      "contenu_reel": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 4
+      },
+      "contenu_trouve": {
+        "vis_courte": 6,
+        "vis_longue": 0,
+        "rondelle": 4
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ko",
+      "verdict": "ko",
+      "detail": "2 rondelles manquantes.",
+      "seuil": 14.0
+    },
+    {
+      "photo": "kit_10",
+      "kit": "montage",
+      "reel": 15,
+      "trouve": 15,
+      "contenu_reel": {
+        "vis_courte": 9,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "contenu_trouve": {
+        "vis_courte": 9,
+        "vis_longue": 0,
+        "rondelle": 6
+      },
+      "inconnus": 0,
+      "exact": true,
+      "verdict_attendu": "ko",
+      "verdict": "ko",
+      "detail": "3 vis courtes en trop.",
+      "seuil": 18.5
+    }
+  ],
+  "variantes": {
+    "complete": {
+      "taux": 0.948,
+      "erreur_moyenne": 0.4,
+      "lots_exacts": 7,
+      "verdicts_justes": 8
+    },
+    "sans_correction": {
+      "taux": 0.363,
+      "erreur_moyenne": 4.9,
+      "lots_exacts": 0,
+      "verdicts_justes": 0
+    },
+    "sans_morphologie": {
+      "taux": 0.926,
+      "erreur_moyenne": 0.4,
+      "lots_exacts": 6,
+      "verdicts_justes": 7
+    }
+  },
+  "chaine_simple": {
+    "erreur_moyenne": 10.4,
+    "comptes_exacts": 0
+  }
+}

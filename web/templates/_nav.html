@@ -1,0 +1,19 @@
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0f172a"></rect>
+        <circle cx="11" cy="16" r="4" fill="#f97316"></circle>
+        <circle cx="21" cy="16" r="4" fill="#f8fafc"></circle>
+      </svg>
+      <span>
+        <strong>Countline</strong>
+        <small>Contrôle de kits</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      {% for cle, url, nom in [("controle", "/", "Contrôle"), ("historique", "/historique", "Historique"), ("performance", "/performance", "Performance"), ("labo", "/laboratoire", "Laboratoire")] %}
+      <a href="{{ url }}"{% if page == cle %} aria-current="page"{% endif %}>{{ nom }}</a>
+      {% endfor %}
+    </nav>
+    <p class="status"><span></span> Traitement local</p>
+  </header>

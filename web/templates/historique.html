@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titre %}Historique{% endblock %}
+{% block contenu %}
+  <section class="intro compact">
+    <div>
+      <p class="kicker">Traçabilité</p>
+      <h1>Historique des contrôles</h1>
+      <p class="lead">Chaque contrôle enregistré garde son verdict, ses quantités et la photo annotée.</p>
+    </div>
+    <a id="csv" class="btn" href="/historique.csv" hidden>Exporter en CSV</a>
+  </section>
+
+  <main class="page">
+    <div id="kpis" class="kpis" hidden></div>
+    <div id="vide" class="carte vide" hidden>
+      <h2>Aucun contrôle enregistré</h2>
+      <p>Analysez un lot puis cliquez sur « Enregistrer le contrôle » pour le retrouver ici.</p>
+      <a class="btn" href="/">Contrôler un kit</a>
+    </div>
+    <p id="erreur" class="carte" role="alert" hidden>Impossible de charger l'historique.</p>
+    <div id="liste" class="carte" hidden>
+      <div class="onglets filtres" id="filtres" aria-label="Filtrer par statut">
+        <button type="button" data-f="" aria-pressed="true">Tous</button>
+        <button type="button" data-f="ok" aria-pressed="false">Conformes</button>
+        <button type="button" data-f="ko" aria-pressed="false">Non conformes</button>
+        <button type="button" data-f="verifier" aria-pressed="false">À refaire</button>
+        <button type="button" data-f="libre" aria-pressed="false">Inventaires</button>
+      </div>
+      <div class="defile">
+        <table class="histo">
+          <thead><tr><th>Photo</th><th>Lot</th><th>Kit</th><th>Statut</th><th>Pièces trouvées</th><th>Date</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="lignes"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/historique.js"></script>{% endblock %}

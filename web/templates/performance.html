@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block titre %}Performance{% endblock %}
+{% macro pct(x) %}{{ "%.1f"|format(x * 100)|replace(".", ",") }} %{% endmacro %}
+{% macro dec(x) %}{{ "%.1f"|format(x)|replace(".", ",") }}{% endmacro %}
+{% block contenu %}
+  <section class="intro compact">
+    <div>
+      <p class="kicker">Validation</p>
+      <h1>Performance sur photos réelles</h1>
+      <p class="lead">Les mêmes réglages sont appliqués à toutes les photos annotées, puis comparés au comptage de référence.</p>
+    </div>
+  </section>
+
+  <main class="page">
+  {% if not b %}
+    <div class="carte vide"><h2>Évaluation indisponible</h2><p>Lancez <code>python src/evaluer_kits.py</code> pour calculer les résultats.</p></div>
+  {% else %}
+    <div class="kpis">
+      <div class="kpi"><span>Pièces bien reconnues</span><strong>{{ pct(b.taux) }}</strong><small>{{ b.justes }} sur {{ b.pieces }}</small></div>
+      <div class="kpi"><span>Erreur moyenne de comptage</span><strong>{{ dec(b.erreur_moyenne) }}</strong><small>pièce par photo</small></div>
+      <div class="kpi"><span>Verdicts justes</span><strong>{{ b.verdicts_justes }}/{{ b.photos }}</strong><small>{{ b.a_refaire }} contrôle{{ "s" if b.a_refaire > 1 }} à refaire, {{ b.faux_conformes }} faux conforme</small></div>
+      <div class="kpi"><span>Temps de traitement</span><strong>{{ b.temps_ms }} ms</strong><small>en moyenne par photo</small></div>
+    </div>
+
+    <div class="duo">
+      <section class="carte">
+        <h2>Reconnaissance par type</h2>
+        <div class="defile"><table>
+          <thead><tr><th>Pièce</th><th>Réelles</th><th>Reconnues</th><th>Rappel</th><th>Précision</th></tr></thead>
+          <tbody>
+          {% for t, v in b.par_type.items() %}
+            <tr><td><i class="pastille" style="background:{{ couleurs[t] }}"></i>{{ types[t].nom }}</td>
+              <td>{{ v.reel }}</td><td>{{ v.justes }}</td>
+              <td><div class="barre"><i style="width:{{ v.rappel * 100 }}%;background:{{ couleurs[t] }}"></i></div>{{ pct(v.rappel) }}</td>
+              <td>{{ pct(v.precision) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+        <p class="note">Rappel : part des pièces réelles retrouvées. Précision : part des détections qui sont justes.</p>
+      </section>
+      <section class="carte">
+        <h2>Apport de chaque étape</h2>
+        <div class="defile"><table>
+          <thead><tr><th>Variante</th><th>Reconnues</th><th>Erreur moy.</th><th>Lots exacts</th></tr></thead>
+          <tbody>
+          {% for cle, nom in [("complete", "Chaîne complète"), ("sans_morphologie", "Sans morphologie"), ("sans_correction", "Sans correction d'éclairage")] %}
+            {% set v = b.variantes[cle] %}
+            <tr{% if cle == "complete" %} class="fort"{% endif %}><td>{{ nom }}</td><td>{{ pct(v.taux) }}</td><td>{{ dec(v.erreur_moyenne) }}</td><td>{{ v.lots_exacts }}/{{ b.photos }}</td></tr>
+          {% endfor %}
+            <tr><td>Otsu direct sur le gris</td><td>—</td><td>{{ dec(b.chaine_simple.erreur_moyenne) }}</td><td>{{ b.chaine_simple.comptes_exacts }}/{{ b.photos }}</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Otsu direct ne compte que les objets, sans reconnaître leur type.</p>
+      </section>
+    </div>
+
+    <section class="carte">
+      <h2>Détail par lot</h2>
+      <div class="defile"><table>
+        <thead><tr><th>Lot</th><th>Kit</th><th>Réelles</th><th>Trouvées</th><th>Comptage</th><th>Verdict attendu</th><th>Verdict rendu</th></tr></thead>
+        <tbody>
+        {% for l in b.lignes %}
+          <tr><td><a class="lien" href="/?lot={{ l.photo }}">{{ photos[l.photo].titre }}</a></td><td>{{ kits[l.kit].nom }}</td>
+            <td>{{ l.reel }}</td><td>{{ l.trouve }}</td>
+            <td><span class="badge {{ 'ok' if l.exact else 'ko' }}">{{ "Exact" if l.exact else "Écart" }}</span></td>
+            <td>{{ statuts[l.verdict_attendu] }}</td>
+            <td><span class="badge {{ l.verdict }}">{{ statuts[l.verdict] }}</span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      <p class="note">Les réglages ont été choisis sur ces mêmes photos. Les résultats décrivent ce poste de prise de vue et peuvent baisser dans d'autres conditions.</p>
+    </section>
+  {% endif %}
+  </main>
+{% endblock %}

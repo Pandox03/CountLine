@@ -17,6 +17,11 @@ sys.path.insert(0, str(RACINE / "src"))
 
 from pipeline import Params, traiter  # noqa: E402
 
+try:
+    from web.kits import bp as kits_bp
+except ImportError:  # lancement direct : python web/server.py
+    from kits import bp as kits_bp
+
 IMAGES = RACINE / "data" / "images"
 TP_FORMES = IMAGES / "formes.png"
 
@@ -91,6 +96,13 @@ app = Flask(
     template_folder=str(Path(__file__).parent / "templates"),
     static_folder=str(Path(__file__).parent / "static"),
 )
+app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
+app.register_blueprint(kits_bp)
+
+
+@app.errorhandler(413)
+def trop_lourd(_):
+    return jsonify({"erreur": "Image trop lourde (25 Mo maximum)."}), 413
 
 
 def _chemin_scene(scene_id: str) -> Path | None:
@@ -124,7 +136,7 @@ def _params_depuis(data: dict) -> Params:
     )
 
 
-@app.get("/")
+@app.get("/laboratoire")
 def index():
     return render_template("index.html")
 

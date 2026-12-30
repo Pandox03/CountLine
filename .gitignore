@@ -3,4 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 *.log
-docs/presentation/preview/
+docs/
+data/historique.db
+*_controle.jpg

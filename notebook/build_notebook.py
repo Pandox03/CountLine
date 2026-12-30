@@ -23,11 +23,12 @@ def build() -> None:
             "# Detection et comptage d'objets avec des methodes classiques\n\n"
             "**Vision Artificielle — EMSI Casablanca**  \n"
             "Equipe : Imad Guidouh, Zakaria Bejgana, Zini Ayoub, Zakaria Fattah\n\n"
-            "Objectif : expliquer le seuillage, la morphologie et les contours en comptant des objets simples."
+            "Objectif : expliquer le seuillage, la morphologie et les contours en comptant des objets simples, "
+            "puis les appliquer au controle de kits de visserie sur des photos reelles (sections 7 a 10)."
         ),
         md(
             "## 1. Idee\n\n"
-            "On ne cherche pas a reconnaitre la classe de l'objet. On veut seulement savoir **combien** il y en a.\n\n"
+            "Dans cette premiere partie, on veut seulement savoir **combien** il y a d'objets.\n\n"
             "Pour ca, chaque objet doit devenir une tache blanche separee sur fond noir. "
             "Ensuite un contour externe = un objet."
         ),
@@ -155,11 +156,73 @@ def build() -> None:
             "montrer([f1.etapes['annote'], f2.etapes['annote']], [f'Luminance : {f1.compte}', f'Max des canaux : {f2.compte}'])"
         ),
         md(
-            "## 7. A retenir\n\n"
+            "## 7. Application reelle : controle d'un kit de visserie\n\n"
+            "Sur une vraie photo, l'eclairage varie et le metal produit des reflets. "
+            "La chaine de base (gris + Otsu) echoue."
+        ),
+        code(
+            "from inspection import KITS, Reglages, inspecter, verdict, redimensionner\n"
+            "\n"
+            "PHOTOS = RACINE / 'data' / 'kits' / 'photos'\n"
+            "photo = cv2.imread(str(PHOTOS / 'kit_07.jpg'))\n"
+            "base = traiter(redimensionner(photo), Params(aire_min=500))\n"
+            "res = inspecter(photo)\n"
+            "montrer([photo, base.etapes['morphologie'], res.etapes['morphologie']],\n"
+            "        ['Photo (14 pieces)', f'Chaine de base : {base.compte}', f'Chaine finale : {len(res.pieces)}'])"
+        ),
+        md(
+            "## 8. Correction de l'eclairage, seuil et morphologie\n\n"
+            "1. L'image est ramenee a 1000 px.\n"
+            "2. Le fond est estime par un filtre median large sur l'image reduite.\n"
+            "3. On calcule l'ecart absolu maximal au fond sur les trois canaux.\n"
+            "4. Le seuil vaut la moitie de celui d'Otsu, avec un plancher au-dessus du bruit.\n"
+            "5. Ouverture 3x3, fermeture 7x7, remplissage des trous, ouverture 5x5."
+        ),
+        code(
+            "e = res.etapes\n"
+            "montrer([e['fond'], e['ecart'], e['seuil']], ['Fond estime', 'Ecart au fond', f'Seuil = {res.seuil}'])\n"
+            "sans = inspecter(photo, Reglages(correction=False))\n"
+            "montrer([sans.etapes['morphologie'], e['morphologie']], ['Sans correction', 'Avec correction'])"
+        ),
+        md(
+            "## 9. Reconnaissance par la forme et verdict\n\n"
+            "- rondelle : allongement < 1.3 et circularite > 0.88\n"
+            "- non reconnue : solidite < 0.75, aire excessive ou allongement < 1.25\n"
+            "- vis longue si longueur >= 130 px, sinon vis courte"
+        ),
+        code(
+            "for p in res.pieces:\n"
+            "    print(f'{p.id:2d} {p.type:11} L={p.longueur:5.0f} allong={p.allongement:.2f} circ={p.circularite:.2f} sol={p.solidite:.2f}')\n"
+            "\n"
+            "vues, titres = [], []\n"
+            "for nom, kit in [('kit_07', 'structure'), ('kit_09', 'montage'), ('kit_05', 'fixation')]:\n"
+            "    r = inspecter(cv2.imread(str(PHOTOS / f'{nom}.jpg')))\n"
+            "    v = verdict(r.comptes, r.inconnus, KITS[kit]['contenu'])\n"
+            "    print(nom, '->', v['titre'], ':', v['detail'])\n"
+            "    vues.append(r.etapes['annote']); titres.append(v['titre'])\n"
+            "montrer(vues, titres)"
+        ),
+        md(
+            "## 10. Evaluation sur les 10 photos annotees\n\n"
+            "Les reglages ont ete choisis sur ces memes photos : les chiffres sont probablement optimistes."
+        ),
+        code(
+            "from evaluer_kits import charger, evaluer\n"
+            "\n"
+            "donnees = charger()\n"
+            "for nom, reg in [('complete', Reglages()), ('sans morphologie', Reglages(morphologie=False)),\n"
+            "                 ('sans correction', Reglages(correction=False))]:\n"
+            "    b = evaluer(donnees, reg)\n"
+            "    print(f\"{nom:17} reconnues={b['taux']:.1%}  erreur={b['erreur_moyenne']}  lots exacts={b['lots_exacts']}/10\")"
+        ),
+        md(
+            "## 11. A retenir\n\n"
             "1. Le seuillage separe l'objet du fond.\n"
             "2. La morphologie nettoie le masque avant de compter.\n"
             "3. Le nombre de contours externes assez grands donne le compte.\n"
-            "4. La methode marche quand les objets sont separes et contrastes. Elle echoue s'ils se touchent ou si le contraste disparait."
+            "4. La methode marche quand les objets sont separes et contrastes. Elle echoue s'ils se touchent ou si le contraste disparait.\n"
+            "5. Sur photo reelle, corriger l'eclairage avant de seuiller est l'etape decisive.\n"
+            "6. La forme du contour permet de reconnaitre le type de piece et de signaler les cas douteux."
         ),
     ]
     nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}

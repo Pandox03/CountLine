@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block titre %}Contrôle de kit{% endblock %}
+{% block contenu %}
+  <section class="intro compact">
+    <div>
+      <p class="kicker">Poste de contrôle</p>
+      <h1>Contrôle d'un kit de visserie</h1>
+      <p class="lead">Une photo des pièces étalées suffit pour vérifier qu'un sachet est complet avant expédition.</p>
+    </div>
+  </section>
+
+  <main class="layout poste">
+    <aside class="rail" id="depot">
+      <div class="rail-head">
+        <h2>Lots</h2>
+        <label class="upload">
+          Importer
+          <input id="fichier" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+      </div>
+      <p class="hint">Choisissez un lot ou déposez une photo prise du dessus, sur fond uni.</p>
+      <div id="import" class="import" hidden></div>
+      <div id="photos" class="scenes"></div>
+    </aside>
+
+    <section class="stage">
+      <div id="bandeau" class="bandeau" role="status" aria-live="polite">
+        <span id="icone" class="icone" aria-hidden="true"></span>
+        <div class="bandeau-texte">
+          <p id="titre" class="bandeau-titre">Analyse en cours</p>
+          <p id="detail" class="bandeau-detail"></p>
+        </div>
+        <div class="bandeau-meta">
+          <div><span>Pièces</span><strong id="total">—</strong></div>
+          <div><span>Temps</span><strong id="duree">—</strong></div>
+        </div>
+      </div>
+
+      <div class="carte">
+        <div class="vue">
+          <img id="vue" alt="Photo du lot avec les pièces détectées">
+        </div>
+        <div class="onglets" id="onglets" role="tablist" aria-label="Étapes du traitement">
+          <button type="button" role="tab" data-vue="annote" aria-selected="true">Résultat</button>
+          <button type="button" role="tab" data-vue="originale" aria-selected="false">Photo</button>
+          <button type="button" role="tab" data-vue="fond" aria-selected="false">Fond estimé</button>
+          <button type="button" role="tab" data-vue="ecart" aria-selected="false">Écart au fond</button>
+          <button type="button" role="tab" data-vue="seuil" aria-selected="false">Seuillage</button>
+          <button type="button" role="tab" data-vue="morphologie" aria-selected="false">Morphologie</button>
+        </div>
+        <p id="aide" class="aide"></p>
+      </div>
+
+      <details class="carte mesures">
+        <summary>Mesures de chaque pièce</summary>
+        <div class="defile">
+          <table>
+            <thead><tr><th>N°</th><th>Type</th><th>Longueur</th><th>Allongement</th><th>Circularité</th><th>Solidité</th></tr></thead>
+            <tbody id="mesures"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <aside class="controls">
+      <h2>Composition du kit</h2>
+      <label class="field">Kit attendu
+        <select id="kit"></select>
+      </label>
+      <table class="compo">
+        <thead><tr><th>Pièce</th><th>Attendu</th><th>Trouvé</th></tr></thead>
+        <tbody id="compo"></tbody>
+      </table>
+
+      <form id="sauver" class="sauver">
+        <label class="field">Référence du lot
+          <input id="lot" type="text" maxlength="60" autocomplete="off">
+        </label>
+        <button id="btn-sauver" class="btn" type="submit">Enregistrer le contrôle</button>
+        <p id="retour" class="retour" role="status"></p>
+      </form>
+
+      <details>
+        <summary>Réglages de détection</summary>
+        <label class="switch"><input id="correction" type="checkbox" checked><span>Corriger l'éclairage</span></label>
+        <label class="switch"><input id="morphologie" type="checkbox" checked><span>Nettoyer le masque</span></label>
+        <label class="range">Seuil <strong id="seuil-val">auto</strong>
+          <input id="seuil" type="range" min="0" max="80" value="0">
+        </label>
+        <label class="range">Taille minimale <strong id="aire-val"></strong>
+          <input id="aire" type="range" min="1" max="50" value="7">
+        </label>
+        <label class="range">Vis longue à partir de <strong id="longueur-val"></strong>
+          <input id="longueur" type="range" min="60" max="400" step="5" value="130">
+        </label>
+        <button id="reinit" class="btn second" type="button">Rétablir les réglages</button>
+      </details>
+    </aside>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/controle.js"></script>{% endblock %}
